@@ -1036,10 +1036,39 @@ set_option maxRecDepth 10000 in
 /-- The glued table has the 916 terms of the Appendix B §5 table for `k = 4`. -/
 theorem tbl4_length : tbl4.length = 916 := by decide +kernel
 
+-- The code only needs to distinguish the terms in this table. A collision
+-- would make the check fail, so no global bound on the fields is needed.
+private def termCode4 (t : Term) : ℕ :=
+  ((t.e * 11 + t.c) * 19 + t.a) * 15 + t.b
+
+private def freshCodes4 (seen : ℕ) : List ℕ → Bool
+  | [] => true
+  | x :: xs => !(seen.testBit x) && freshCodes4 (seen ||| 2^x) xs
+
+private theorem freshCodes4_sound (xs : List ℕ) (seen : ℕ)
+    (h : freshCodes4 seen xs = true) :
+    xs.Nodup ∧ ∀ i ∈ xs, seen.testBit i = false := by
+  induction xs generalizing seen with
+  | nil => simp
+  | cons x xs ih =>
+    simp only [freshCodes4, Bool.and_eq_true, Bool.not_eq_true'] at h
+    obtain ⟨hn, hdis⟩ := ih _ h.2
+    refine ⟨List.nodup_cons.mpr ⟨?_, hn⟩, ?_⟩
+    · intro hx
+      have hh := hdis x hx
+      simp [Nat.testBit_or] at hh
+    · intro i hi
+      rcases List.mem_cons.mp hi with rfl | hi
+      · exact h.1
+      · have hh := hdis i hi
+        rw [Nat.testBit_or, Bool.or_eq_false_iff] at hh
+        exact hh.1
+
 set_option maxRecDepth 100000 in
-/-- **Certificate (`decide +kernel`).** The exponent vectors are pairwise distinct. -/
+/-- All 916 terms have distinct exponent tuples. -/
 theorem tbl4_nodup : (tbl4.map Prod.fst).Nodup := by
-  decide +kernel
+  have h : freshCodes4 0 ((tbl4.map Prod.fst).map termCode4) = true := by decide +kernel
+  exact List.Nodup.of_map termCode4 (freshCodes4_sound _ 0 h).1
 
 set_option maxRecDepth 100000 in
 /-- **Certificate (`decide +kernel`).** Every term has weight `10`. -/
