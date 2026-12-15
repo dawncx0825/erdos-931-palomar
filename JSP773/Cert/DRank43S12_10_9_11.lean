@@ -1,0 +1,22 @@
+module
+public import JSP773.RankPredicate
+import JSP773.RankWitness
+public import JSP773.Cert.BasisX_11_1
+public import JSP773.Cert.BasisY_9_1
+
+@[expose] public section
+set_option maxRecDepth 100000
+namespace JSP773.R43.S12_10_9_11
+open JSP773.Comp43 JSP773.DRank43
+open JSP773.R43.BasisX_11_1
+open JSP773.R43.BasisY_9_1
+private def g3 : List (Nat × Nat × Nat) := [(0, 0, 0), (0, 0, 2), (0, 0, 4), (0, 0, 6), (3, 1, 1), (3, 1, 3), (3, 1, 5), (0, 2, 0), (0, 2, 2), (0, 2, 4), (3, 3, 1)]
+private def packed : List Nat × List Nat :=
+  rankWitness% "11 9 0 1 9 11 1 5 3" entriesX entriesY "0 0 0;0 0 2;0 0 4;0 0 6;3 1 1;3 1 3;3 1 5;0 2 0;0 2 2;0 2 4;3 3 1"
+private def np := packed.1
+private def qp := packed.2
+private theorem tup : tupleOk 11 9 0 1 9 11 1 5 3 PhiX PhiY g3 np qp = true := by decide +kernel
+private theorem cert : RankCert 11 9 0 1 9 11 :=
+  ⟨1, 5, 3, PhiX, PhiX', PhiY, PhiY', qX, qY, np, qp, g3, sideX, sideY, tup⟩
+theorem witness : ∃ u v, RankCert (12-1) (10-1) u v 9 11 := ⟨_, _, cert⟩
+end JSP773.R43.S12_10_9_11

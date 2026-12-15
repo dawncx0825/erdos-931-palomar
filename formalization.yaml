@@ -1,0 +1,97 @@
+version: "v0.4"
+project:
+  name: "Erdős problem 931 on prime divisors of disjoint blocks"
+  description: >-
+    Fix natural numbers k ≥ ℓ ≥ 3. There are only finitely many ordered pairs
+    of disjoint blocks of consecutive positive integers whose first block
+    has length k, whose second block has length ℓ, and whose products have
+    exactly the same prime divisors. The first block precedes the second.
+    Adjacent blocks and equal lengths are included. The proof reduces to
+    exceptional curves, then excludes one-pole and two-pole configurations
+    using marked fibres, differential criteria and finite rank checks.
+  authors: ["Xiru An"]
+  responsible_maintainers: ["Xiru An"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D45"]
+sources:
+  - title: "Erdős Problem 931"
+    id: "https://www.erdosproblems.com/931"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem proposer"
+    location: "Main question"
+    type: other
+    relationship: background
+  - title: "Erdős problem 931 — Reduction to marked fibres and differential criteria"
+    authors: ["Xiru An"]
+    id: "https://github.com/dawncx0825/jsp-000773-erdos-931-paper/blob/17fa50623258952901dfb6aaa0197731ce052c3d/Erdos-931.pdf"
+    type: paper
+    location: "Theorem D.5.1, page 29, with the reduction in Sections 1–2 and equal lengths in Section 3"
+    relationship: formalizes
+    author_endorsement: participated
+  - title: "JSP-000773 and accompanying Erdős 931 appendices"
+    authors: ["Peilin Liu"]
+    id: "https://github.com/peilinliu66-dev/number-theory-notes/blob/1cc7ace8ca2f4c33eba378d5360543f47472cc1d/JSP-000773.md"
+    type: other
+    relationship: adapts
+    note: >-
+      The strategy and finite data come from this work. The present proof
+      uses a different reduction and supplies additional projection, lifting,
+      coverage and local expansion arguments.
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/44b2fec0f6569f6c28d3f21218df1d903f960496/FormalConjectures/ErdosProblems/931.lean"
+    relationship: builds-on
+    note: "Source of the main proposition, including the order of the two lengths."
+  - id: "https://github.com/dawncx0825/jsp-000773-erdos-931-lean/tree/ca6f672c0cc866417ea855b7bd82f9da4e2d4237"
+    relationship: adapts
+    note: "Port of the same author's Lean 4.34.1 development to Lean 4.36.0 with compact witnesses."
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean"
+    relationship: builds-on
+    note: "Uses the radical estimates and arithmetic geometry library."
+  - id: "https://github.com/markprizmic1-source/openai-math-lean436/tree/0a39fb52b8a2f36603dd3e776b2a05e86658d0e1"
+    relationship: adapts
+    note: "Lean 4.36 compatibility changes to the OpenAI library. See NOTICE.md."
+status:
+  scope: >-
+    Main finiteness question for each fixed pair of lengths. No effective bound,
+    classification of individual solutions or separate variant is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["Claude", "OpenAI Codex"]
+      framework: "Claude Code and OpenAI Codex"
+      tool_setup: "Lean, Mathlib, Python generators and kernel arithmetic checks"
+      prompting_notes: "Use the manuscript and explicit finite data, preserve all quantifiers, and inspect axiom dependencies."
+      cost:
+        spend_usd: "not tracked"
+        hardware: "Apple silicon and Linux CPU workers"
+        wall_time: "not tracked"
+  notes: >-
+    Xiru An directed the project. Claude and Codex assisted substantially with
+    the mathematics, exposition, implementation and verification. Codex prepared
+    the Lean 4.36 port and the submission materials.
+fidelity:
+  divergences: >-
+    The compared proposition agrees with the main Formal Conjectures statement.
+    Computations use certificates checked in Lean. The proof establishes
+    the main result without asserting every intermediate claim of earlier notes.
+review:
+  status: agent-reviewed
+  notes: >-
+    Statement checked against Formal Conjectures and the original question.
+    The linked 4.34.1 development has a separate build and axiom report.
+    Verification of this port must be assessed at its own commit.
+    No independent mathematical review is claimed.
+alignment:
+  namespace: Erdos931
+  statements:
+    - source: "Erdős Problem 931, main question"
+      lean: Erdos931.erdos_931
+      module: Solution
+      status: adapted
+      note: "The proof applies JSP773.erdos_931 directly."

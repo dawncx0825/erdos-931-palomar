@@ -1,0 +1,17 @@
+module
+public import JSP773.RankPredicate
+import JSP773.RankWitness
+
+@[expose] public section
+set_option maxRecDepth 100000
+namespace JSP773.R43.BasisY_6_0
+open JSP773.Comp43
+def entriesY : String := "2 2 2 1;27339 27299 27275 63635;58516 0 85662 57172;41738 26378 29450 13957"
+def PhiY : List (List Nat) := basisMatrix% entriesY
+def PhiY' : List (List Nat) := [[86258, 52323, 10634, 10532],
+  [5195, 32501, 0, 36811],
+  [7468, 61609, 4297, 57977],
+  [2165, 7143, 70141, 89369]]
+def qY : List Nat := [910873937633985400415454278113577623063820788060, 575782940280863720082253053665510694523687165625, 1109506675117298538189012766249831062946380294691, 1273773964249679132327167129044275250343643789735]
+theorem sideY : sideOk 6 0 2 1 4 PhiY PhiY' qY = true := by decide +kernel
+end JSP773.R43.BasisY_6_0

@@ -1,0 +1,29 @@
+module
+public import JSP773.DCheckSound
+import JSP773.MakeWitness
+
+@[expose] public section
+
+-- Generated packed interval certificate. All arithmetic is replayed by the kernel.
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 0
+namespace JSP773.Interval.R630
+open JSP773.Comp JSP773.DCheck
+def row : Rec := { k := 112, l := 4, Ln := 35, Ld := 1, op := false, Hn := 112, Hd := 3, w := 4, x := 2, y := 1, u := 0, v := 0, I := -68, J := 2 }
+private def packed : List Nat × List Nat :=
+  intervalWitness% "112 4 35 1 0 112 3 4 2 1 0 0 -68 2" "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111" 42
+private def N := packed.1
+private def Q := packed.2
+private theorem hd : headChk row 42 N Q = true := by decide +kernel
+private theorem ql : Q.length = 112 := by decide +kernel
+private theorem dl : (descs row).length = 112 := by decide +kernel
+private theorem b0 : blockChk2 row 42 25 112 N Q 0 112 = true := by decide +kernel
+theorem checked : ∃ s np qp, CertOK row s np qp := by
+  refine ⟨42, N, Q, hd, ?_⟩
+  rw [ql]
+  show ∀ i < 112, rowChk row 42 25 112 N Q i = true
+  have c0 : ∀ i < 0, rowChk row 42 25 112 N Q i = true := cover_nil
+  have c1 := cover_step' (lo := 0) (n := 112) (hi := 112) rfl c0
+    (blockChk2_rows (by rw [dl]; try omega) b0)
+  exact c1
+end JSP773.Interval.R630
