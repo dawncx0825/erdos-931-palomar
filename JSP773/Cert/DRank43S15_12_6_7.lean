@@ -10,11 +10,11 @@ namespace JSP773.R43.S15_12_6_7
 open JSP773.Comp43 JSP773.DRank43
 open JSP773.R43.BasisX_14_0
 open JSP773.R43.BasisY_11_1
-private def g3 : List (Nat × Nat × Nat) := [(0, 0, 0), (3, 0, 1), (0, 0, 2), (3, 0, 3), (0, 0, 4), (3, 0, 5), (0, 0, 6), (3, 0, 7), (3, 0, 9), (0, 2, 0), (3, 2, 1), (0, 2, 2), (3, 2, 3), (0, 2, 4)]
-private def packed : List Nat × List Nat :=
+private noncomputable def g3 : List (Nat × Nat × Nat) := [(0, 0, 0), (3, 0, 1), (0, 0, 2), (3, 0, 3), (0, 0, 4), (3, 0, 5), (0, 0, 6), (3, 0, 7), (3, 0, 9), (0, 2, 0), (3, 2, 1), (0, 2, 2), (3, 2, 3), (0, 2, 4)]
+private noncomputable def packed : List Nat × List Nat :=
   rankWitness% "14 11 0 1 6 7 0 0 8" entriesX entriesY "0 0 0;3 0 1;0 0 2;3 0 3;0 0 4;3 0 5;0 0 6;3 0 7;3 0 9;0 2 0;3 2 1;0 2 2;3 2 3;0 2 4"
-private def np := packed.1
-private def qp := packed.2
+private noncomputable def np := packed.1
+private noncomputable def qp := packed.2
 private theorem tup : tupleOk 14 11 0 1 6 7 0 0 8 PhiX PhiY g3 np qp = true := by decide +kernel
 private theorem cert : RankCert 14 11 0 1 6 7 :=
   ⟨0, 0, 8, PhiX, PhiX', PhiY, PhiY', qX, qY, np, qp, g3, sideX, sideY, tup⟩

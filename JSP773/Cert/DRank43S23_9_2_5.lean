@@ -10,11 +10,11 @@ namespace JSP773.R43.S23_9_2_5
 open JSP773.Comp43 JSP773.DRank43
 open JSP773.R43.BasisX_22_0
 open JSP773.R43.BasisY_8_0
-private def g3 : List (Nat × Nat × Nat) := [(0, 0, 0), (3, 0, 0), (0, 0, 2), (3, 0, 2), (0, 0, 4), (3, 0, 4), (3, 0, 6), (0, 2, 0), (3, 2, 0), (0, 2, 2), (3, 2, 2), (0, 2, 4), (3, 2, 4), (3, 2, 6), (0, 4, 0), (3, 4, 0), (0, 4, 2), (3, 4, 2), (3, 4, 4), (3, 4, 6)]
-private def packed : List Nat × List Nat :=
+private noncomputable def g3 : List (Nat × Nat × Nat) := [(0, 0, 0), (3, 0, 0), (0, 0, 2), (3, 0, 2), (0, 0, 4), (3, 0, 4), (3, 0, 6), (0, 2, 0), (3, 2, 0), (0, 2, 2), (3, 2, 2), (0, 2, 4), (3, 2, 4), (3, 2, 6), (0, 4, 0), (3, 4, 0), (0, 4, 2), (3, 4, 2), (3, 4, 4), (3, 4, 6)]
+private noncomputable def packed : List Nat × List Nat :=
   rankWitness% "22 8 0 0 2 5 0 14 0" entriesX entriesY "0 0 0;3 0 0;0 0 2;3 0 2;0 0 4;3 0 4;3 0 6;0 2 0;3 2 0;0 2 2;3 2 2;0 2 4;3 2 4;3 2 6;0 4 0;3 4 0;0 4 2;3 4 2;3 4 4;3 4 6"
-private def np := packed.1
-private def qp := packed.2
+private noncomputable def np := packed.1
+private noncomputable def qp := packed.2
 private theorem tup : tupleOk 22 8 0 0 2 5 0 14 0 PhiX PhiY g3 np qp = true := by decide +kernel
 private theorem cert : RankCert 22 8 0 0 2 5 :=
   ⟨0, 14, 0, PhiX, PhiX', PhiY, PhiY', qX, qY, np, qp, g3, sideX, sideY, tup⟩

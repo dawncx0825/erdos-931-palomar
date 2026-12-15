@@ -80,4 +80,10 @@ are in [DCheckSound](JSP773/DCheckSound.lean) and [DRank43Thm](JSP773/DRank43Thm
 No Python pre-build, large-file storage, network access during proof elaboration,
 or additional decision axiom is required.
 
+[EntLit](JSP773/EntLit.lean) expands the Appendix C table data into literal
+constructor terms. The existing proofs check these tables against the
+mathematical expansion. Proof-only tables and packed witnesses are marked
+`noncomputable` to avoid generating executable copies. They remain transparent
+for reduction in the kernel.
+
 The [formalization record](formalization.yaml) describes human and AI contributions.

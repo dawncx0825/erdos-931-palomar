@@ -10,10 +10,10 @@ set_option maxHeartbeats 0
 namespace JSP773.Interval.R969
 open JSP773.Comp JSP773.DCheck
 def row : Rec := { k := 12, l := 8, Ln := 8, Ld := 5, op := false, Hn := 12, Hd := 7, w := 3, x := 1, y := 1, u := 0, v := 0, I := -6, J := 4 }
-private def packed : List Nat × List Nat :=
+private noncomputable def packed : List Nat × List Nat :=
   intervalWitness% "12 8 8 5 0 12 7 3 1 1 0 0 -6 4" "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23" 40
-private def N := packed.1
-private def Q := packed.2
+private noncomputable def N := packed.1
+private noncomputable def Q := packed.2
 private theorem hd : headChk row 40 N Q = true := by decide +kernel
 private theorem ql : Q.length = 24 := by decide +kernel
 private theorem dl : (descs row).length = 24 := by decide +kernel
